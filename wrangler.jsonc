@@ -1,0 +1,17 @@
+// Cloudflare Workers, static assets only: no Worker script runs, Cloudflare serves `dist/` directly.
+// Security headers come from `dist/_headers` (copied from `public/_headers`).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "emmanuelsarzi",
+  "compatibility_date": "2026-11-28",
+  "send_metrics": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Until emmanuelsarzi.dev is bought the site lives on workers.dev (served with noindex via _headers).
+  "workers_dev": true,
+  // No per-version preview URLs: fewer public copies of the site.
+  "preview_urls": false
+}

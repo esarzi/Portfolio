@@ -1,6 +1,6 @@
 # emmanuelsarzi.dev
 
-> **Buy the domain before the first public deploy.** Every canonical URL, sitemap entry, `security.txt` contact and OG tag points at `emmanuelsarzi.dev`. If the site goes live on `*.pages.dev` first, anyone can register the domain and capture links and vulnerability reports. Register it (registrar lock + DNSSEC) first, or build previews with `SITE_URL=https://<project>.pages.dev`.
+> **Buy the domain before the first public deploy.** Every canonical URL, sitemap entry, `security.txt` contact and OG tag points at `emmanuelsarzi.dev`. If the site goes live on `*.workers.dev` first, anyone can register the domain and capture links and vulnerability reports. Register it (registrar lock + DNSSEC) first, or build previews with `SITE_URL=https://<worker>.<subdomain>.workers.dev`.
 
 Personal portfolio of Emmanuel Sarzi. Static Astro site, Spanish by default (`/`), English under `/en/`. No server code, no third-party scripts, fonts or CDNs, no cookies.
 
@@ -32,25 +32,29 @@ All text comes from `content/` (a copy of the shared content folder): `resume.js
 
 ## Security notes
 
-- `public/_headers` (Cloudflare Pages): strict CSP (`default-src 'none'`, scripts/styles/fonts only from `'self'`, no `unsafe-inline`/`unsafe-eval`), HSTS with preload, nosniff, strict referrer policy, minimal Permissions-Policy, COOP/CORP, `frame-ancestors 'none'`.
+- `public/_headers` (Cloudflare Workers static assets): strict CSP (`default-src 'none'`, scripts/styles/fonts only from `'self'`, no `unsafe-inline`/`unsafe-eval`), HSTS with preload, nosniff, strict referrer policy, minimal Permissions-Policy, COOP/CORP, `frame-ancestors 'none'`.
 - The build emits no inline scripts or styles (`inlineStylesheets: 'never'`, `assetsInlineLimit: 0`). The only inline script is the JSON-LD data block, which CSP does not execute. Never add `style="..."` attributes or inline `<script>` blocks.
 - The whole `.dev` TLD is already HSTS-preloaded in browsers, so submitting to hstspreload.org adds nothing. Turn on Always Use HTTPS for non-browser clients.
-- `*.pages.dev` copies (production alias and previews) are served with `X-Robots-Tag: noindex` via `_headers`.
+- `*.workers.dev` copies are served with `X-Robots-Tag: noindex` via `_headers`; per-version preview URLs are disabled (`preview_urls: false`).
 - CSP also enforces Trusted Types (`require-trusted-types-for 'script'; trusted-types 'none'`); the contact decoder only uses `textContent`/`href`, so it is compliant. Keep it that way.
 - `/.well-known/security.txt` expires on 2027-06-30: a monthly workflow (`security-txt-expiry.yml`) fails 30 days before that date. Renew it then.
 - CI (`.github/workflows/ci.yml`): Node 24 + npm 11, `npm ci`, type-check, build, blocking `npm audit --audit-level=moderate` and `npm audit signatures`. CodeQL (JS/TS and workflows) runs weekly and on PRs. Actions are pinned by full commit SHA; Dependabot (7-day cooldown) keeps npm and Actions current. Enable branch protection on `main` once the remote exists.
 
-## Deploy to Cloudflare Pages (git-connected)
+## Deploy to Cloudflare Workers (static assets, git-connected)
 
-1. Push this folder to a GitHub repository (it is its own git repo; add the remote yourself).
-2. Cloudflare dashboard, Workers & Pages, Create, Pages, Connect to Git, pick the repo.
-3. Build settings: framework preset Astro, build command `npm run build`, output directory `dist`. Environment variable `NODE_VERSION` = `24` (the lockfile needs npm 11).
-4. Deploy. The site is first available at `https://<project>.pages.dev`. Set `SITE_URL=https://<project>.pages.dev` as an env var for preview builds if you want canonical URLs to match.
-5. Check headers with <https://securityheaders.com> and <https://developer.mozilla.org/en-US/observatory>.
+`wrangler.jsonc` defines an assets-only Worker named `emmanuelsarzi`: no Worker script runs, Cloudflare serves `dist/` and applies `_headers`. Wrangler is a pinned devDependency, so the deploy uses the lockfile version.
+
+1. Cloudflare dashboard → Workers & Pages → Create application → Import a repository → `esarzi/Portfolio`.
+2. Project name: `emmanuelsarzi` (must match `name` in `wrangler.jsonc`).
+3. Build command `npm run build`; deploy command `npx wrangler deploy`; leave "Enable preview builds" off. API token: let Cloudflare create it.
+4. Advanced settings → Build variables: `NODE_VERSION` = `24` (the lockfile needs npm 11).
+5. Deploy. The site is first available at `https://emmanuelsarzi.<account-subdomain>.workers.dev`, served with `noindex`.
+6. Check headers: `curl -sI <url>/en/`, `curl -sI <url>/no-such-page/` and `curl -sI <url>/_headers` (must be 404), then <https://securityheaders.com> and <https://developer.mozilla.org/en-US/observatory>.
+
+Local dry run (no login): `npm run build && npx wrangler deploy --dry-run`.
 
 ### Attach emmanuelsarzi.dev
 
-1. Register `emmanuelsarzi.dev` (Cloudflare Registrar) if you have not yet. It is not bought yet; until then canonical URLs, the sitemap, `robots.txt`, `security.txt` and the OG tags point at that domain anyway.
-2. In the Pages project: Custom domains, Set up a custom domain, `emmanuelsarzi.dev`; add `www.emmanuelsarzi.dev` as well and redirect it to the apex (Rules, Redirect Rules).
-3. Turn on Always Use HTTPS and DNSSEC in the zone. Then consider HSTS preload submission.
-
+1. Register `emmanuelsarzi.dev` (Cloudflare Registrar) **before sharing the site publicly**. Until then canonical URLs, the sitemap, `robots.txt`, `security.txt` and the OG tags point at that domain anyway.
+2. Worker → Settings → Domains & Routes → Add custom domain `emmanuelsarzi.dev` (and `www.emmanuelsarzi.dev`, redirected to the apex with a Redirect Rule).
+3. Turn on Always Use HTTPS and DNSSEC in the zone. Then set `"workers_dev": false` in `wrangler.jsonc` so only the real domain serves the site.
