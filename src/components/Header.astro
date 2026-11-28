@@ -1,0 +1,23 @@
+---
+import { ui, path, type Lang, type RouteKey } from '../i18n/ui';
+interface Props { lang: Lang; route: RouteKey; otherHref: string }
+const { lang, route, otherHref } = Astro.props;
+const t = ui[lang];
+const items: RouteKey[] = ['experience', 'projects', 'cases', 'ai', 'contact'];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={path(lang, 'home')} aria-label={`${t.siteName}`}>
+      <span class="dot" aria-hidden="true"></span>{t.siteName}
+    </a>
+    <div class="head-end">
+      <nav class="nav" aria-label={t.navLabel}>
+        {items.map((k) => (
+          <a href={path(lang, k)} aria-current={route === k ? 'page' : undefined}>{t.nav[k as keyof typeof t.nav]}</a>
+        ))}
+      </nav>
+      <a class="lang" href={otherHref} hreflang={t.switchToLang} lang={t.switchToLang} aria-label={`${t.switchLabel}: ${t.switchTo}`}>{t.switchTo}</a>
+    </div>
+  </div>
+</header>

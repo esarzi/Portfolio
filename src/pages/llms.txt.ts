@@ -1,0 +1,32 @@
+import type { APIRoute } from 'astro';
+import { resumeFor, profile, cases } from '../lib/content';
+import { path } from '../i18n/ui';
+
+export const GET: APIRoute = ({ site }) => {
+  const abs = (p: string) => new URL(p, site).href;
+  const r = resumeFor('en');
+  const links = ['LinkedIn', 'Trailblazer'].map((n) => profile('en', n)).filter(Boolean);
+  const body = `# ${r.basics.name}
+
+> ${r.basics.label}. ${r.basics.summary}
+
+Spanish is the default language of this site (/). English version under /en/. The e-mail address is not published in machine-readable files; use the contact page.
+
+## Pages
+- [Home (ES)](${abs(path('es', 'home'))}) / [Home (EN)](${abs(path('en', 'home'))})
+- [Experience](${abs(path('en', 'experience'))}): work history, skills, education
+- [Projects](${abs(path('en', 'projects'))}): NeboPay, an independent personal project
+- [Case studies](${abs(path('en', 'cases'))}): ${cases.map((c) => c.titleEn).join('; ')}
+- [How I work with AI](${abs(path('en', 'ai'))})
+- [Contact](${abs(path('en', 'contact'))})
+
+## Data
+- [resume.json](${abs('/resume.json')}): JSON Resume (English), [resume.es.json](${abs('/resume.es.json')}) (Spanish)
+${links.map((l) => `- [${l!.network}](${l!.url})`).join('\n')}
+
+## Notes
+- NeboPay is an independent project built outside working hours; it is not affiliated with any employer or client.
+- Languages: ${r.languages.map((l) => `${l.language} (${l.fluency})`).join('; ')}.
+`;
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { resumeFor } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = resumeFor(lang);
+const fmt = (d?: string) =>
+  d && /^\d{4}-\d{2}$/.test(d)
+    ? new Intl.DateTimeFormat(lang === 'es' ? 'es-AR' : 'en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}-01T00:00:00Z`))
+    : d;
+---
+
+<Base lang={lang} title={`${t.experience.title} | ${t.siteName}`} description={t.experience.description} route="experience">
+  <div class="wrap page-head">
+    <h1>{t.experience.title}</h1>
+    <p>{r.basics.summary}</p>
+  </div>
+
+  <section class="block" aria-labelledby="work-h">
+    <div class="wrap split">
+      <div class="rail"><h2 id="work-h">{t.experience.work}</h2></div>
+      <div>
+        {r.work.map((w) => (
+          <article class="job prose">
+            <h3>{w.position}</h3>
+            <p class="meta">{w.name} · {w.location} · {t.experience.since} {fmt(w.startDate)}{'endDate' in w && w.endDate ? ` – ${fmt(w.endDate as string)}` : ` – ${t.experience.present}`}</p>
+            <p>{w.summary}</p>
+            <ul>{w.highlights.map((h) => <li>{h}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="skills-h">
+    <div class="wrap split">
+      <div class="rail"><h2 id="skills-h">{t.experience.skills}</h2></div>
+      <div>
+        {r.skills.map((s) => (
+          <div class="skill-group">
+            <h3>{s.name}</h3>
+            <ul class="tags">{s.keywords.map((k) => <li>{k}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="edu-h">
+    <div class="wrap split">
+      <div class="rail"><h2 id="edu-h">{t.experience.education}</h2></div>
+      <div class="prose">
+        <ul>
+          {r.education.map((e) => <li>{e.area}, {e.institution} ({e.studyType}, {e.endDate})</li>)}
+        </ul>
+        <h3>{t.experience.certs}</h3>
+        <ul>{r.certificates.map((c) => <li>{c.name}, {c.issuer}</li>)}</ul>
+        <h3>{t.experience.languages}</h3>
+        <ul>{r.languages.map((l) => <li><strong>{l.language}:</strong> {l.fluency}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+</Base>

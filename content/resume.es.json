@@ -1,0 +1,69 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Emmanuel Sarzi",
+    "label": "Software Engineer · Salesforce · Desarrollo potenciado con IA",
+    "email": "emmanuelsarzi@gmail.com",
+    "url": "https://emmanuelsarzi.dev",
+    "summary": "Ingeniero de software con más de 5 años construyendo integraciones y aplicaciones enterprise sobre Salesforce para ENEL Group (energía), trabajando en Chile y Argentina, además de trabajo backend/full-stack en Go y Next.js en un proyecto fintech personal. Trabajo directamente con product owners, managers, tech leads y proveedores externos, y uso agentes de IA (principalmente Claude Code) en mi flujo diario de ingeniería. Los portales de comunidades en los que trabajé atienden a más de 2 millones de clientes solo en Chile. Mi punto fuerte en inglés es la comunicación escrita y asíncrona; busco equipos hispanohablantes / de LatAm.",
+    "location": { "countryCode": "AR" },
+    "profiles": [
+      { "network": "Trailblazer", "username": "emmanuelsarzi", "url": "https://www.salesforce.com/trailblazer/emmanuelsarzi" },
+      { "network": "LinkedIn", "username": "emmanuelsarzi", "url": "https://www.linkedin.com/in/emmanuelsarzi" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Capgemini",
+      "position": "Salesforce Developer (cliente: ENEL Group, energía)",
+      "location": "Argentina",
+      "startDate": "2021-01",
+      "summary": "Desarrollador Salesforce en proyectos de ENEL Group en Chile y Argentina.",
+      "highlights": [
+        "Construí recursos Apex REST para el login de usuarios de comunidad y la validación de accesos entre canales; los portales de comunidades atienden a más de 2 millones de clientes solo en Chile.",
+        "Entregué en fecha la migración del proveedor de documentos de Docuprint a Somial para Argentina, con una fecha límite fija marcada por el vencimiento del contrato de Docuprint: reemplacé una página Visualforce por un LWC que embebe Somial en un iframe, más una nueva integración autenticada con External Credentials, Named Credentials y un Named Principal (sin secretos en el código); identifiqué brechas de comportamiento que el proveedor debía replicar y coordiné el corte con él.",
+        "Construí un job de Batch Apex que lee entradas de conversaciones de mensajería mejorada (bots de WhatsApp y Facebook) mediante la Connect API y guarda un registro por mensaje en un objeto personalizado, para que los usuarios las vean en reportes personalizados sin una licencia adicional; soporta alto volumen durante cortes de energía en Chile, con detección de duplicados y limpieza basadas en consultas, y registro de errores.",
+        "Migré páginas Visualforce a Lightning Web Components con navegación Lightning, manteniendo la paridad funcional con las reglas de negocio de cada país, y construí una herramienta LWC de carga de CSV con procesamiento asíncrono en el backend y una interfaz de estado en tiempo real.",
+        "Construí aplicaciones móviles y web e integraciones con múltiples backends para el área de Digital Media, investigué endpoints de MuleSoft y depuré conflictos de contexto del SAP Canvas SDK dentro de la consola de Salesforce.",
+        "Trabajé directamente con product owners, managers y tech leads para relevar requerimientos, refinar change requests y acordar fechas de entrega; coordiné con proveedores externos los cortes de integraciones.",
+        "Despliego a UAT y Producción con SFDX, Bitbucket, Bamboo y Jira, me ocupo de testing y documentación, y uso agentes de IA (Claude Code) para investigar fallas de deploy y errores en UAT."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "NeboPay (proyecto personal, pre-lanzamiento)",
+      "description": "Proyecto independiente hecho con amigos fuera del horario laboral; sin relación con ningún empleador ni cliente. Plataforma de pagos; soy cofundador.",
+      "highlights": [
+        "Participé desde el día 0: definición de alcance, reuniones con proveedores bancarios y de pagos, investigación de APIs de proveedores, documentos de análisis escritos sobre proveedores, infraestructura y alcance del producto, un enfoque de plugin para WooCommerce, investigación de licencias de PSP y debates internos para llegar a decisiones.",
+        "Stack: Go (Clean Architecture), PostgreSQL, Docker, Next.js 15 / React 19 (checkout, dashboard de comercios, back-office), Google OAuth, conciliación de pagos basada en webhooks, CI en GitHub.",
+        "Flujo guiado por IA: un agente toma tickets de Linear mediante el MCP de Linear, implementa con Claude, sube a GitHub y cierra los tickets con comentarios de cierre.",
+        "Actualmente construyendo un MVP de demostración para conseguir inversión."
+      ],
+      "keywords": ["Go", "PostgreSQL", "Docker", "Next.js", "React", "Linear MCP"],
+      "type": "application"
+    }
+  ],
+  "education": [
+    { "institution": "Capgemini", "area": "Salesforce Academy", "studyType": "Programa de formación", "startDate": "2021", "endDate": "2021" },
+    { "institution": "Capgemini", "area": "Java Academy", "studyType": "Programa de formación", "startDate": "2020", "endDate": "2020" }
+  ],
+  "certificates": [
+    { "name": "Salesforce Platform Developer I (vencida)", "issuer": "Salesforce" }
+  ],
+  "skills": [
+    { "name": "Salesforce", "keywords": ["Apex (REST, Batch)", "Lightning Web Components", "Visualforce", "Connect API", "External / Named Credentials", "Canvas SDK", "Navegación Lightning"] },
+    { "name": "Backend y Web", "keywords": ["Go", "Java", "PostgreSQL", "Docker", "Next.js 15", "React 19", "Google OAuth", "Webhooks"] },
+    { "name": "Integración y entrega", "keywords": ["MuleSoft (análisis de endpoints)", "SFDX", "Bitbucket", "Bamboo", "Jira", "CI en GitHub", "Linear"] },
+    { "name": "Colaboración", "keywords": ["Relevamiento de requerimientos", "Comunicación con stakeholders", "Coordinación con proveedores", "Agile / Jira"] },
+    { "name": "Desarrollo potenciado con IA", "keywords": ["Claude Code (Sonnet, Opus)", "Subagentes y orquestación multi-sesión", "Elección de modelo por tarea según costo", "MCP (Linear, Jira)", "Archivos de especificación / steering (Kiro steering, CLAUDE.md)"] }
+  ],
+  "languages": [
+    { "language": "Español", "fluency": "Nativo" },
+    { "language": "Inglés", "fluency": "Competencia profesional de trabajo — más fuerte en comunicación escrita/asíncrona" }
+  ],
+  "meta": {
+    "version": "v1.1.0",
+    "lastModified": "2026-11-28"
+  }
+}

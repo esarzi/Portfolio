@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import CaseBody from '../components/CaseBody.astro';
+import { ui, path, caseTitlesEs, type CaseSlug, type Lang } from '../i18n/ui';
+import { cases } from '../lib/content';
+interface Props { lang: Lang; slug: CaseSlug }
+const { lang, slug } = Astro.props;
+const t = ui[lang];
+const study = cases.find((c) => c.slug === slug)!;
+const title = lang === 'es' ? caseTitlesEs[slug] : study.titleEn;
+const first = study.sections[lang][0]?.blocks.find((b) => b.t === 'p');
+const desc = (first && first.t === 'p' ? first.text : t.cases.description).replace(/[*`]/g, '').slice(0, 200);
+---
+
+<Base lang={lang} title={`${title} | ${t.siteName}`} description={desc} route="cases" slug={slug}>
+  <div class="wrap page-head">
+    <p><a href={path(lang, 'cases')}>{t.cases.back}</a></p>
+    <h1 class="wide">{title}</h1>
+  </div>
+  <div class="wrap"><CaseBody study={study} lang={lang} /></div>
+</Base>

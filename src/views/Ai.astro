@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Blocks from '../components/Blocks.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { aiPages } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const page = aiPages[lang];
+---
+
+<Base lang={lang} title={`${t.ai.title} | ${t.siteName}`} description={t.ai.description} route="ai">
+  <div class="wrap page-head">
+    <h1>{t.ai.title}</h1>
+    <div class="prose lede"><Blocks blocks={page.intro} lang={lang} /></div>
+  </div>
+  {page.sections.map((s) => (
+    <section class="block">
+      <div class="wrap split">
+        <div class="rail"><h2>{s.title}</h2></div>
+        <div class="prose"><Blocks blocks={s.blocks} lang={lang} /></div>
+      </div>
+    </section>
+  ))}
+</Base>
