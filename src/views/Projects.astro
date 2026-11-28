@@ -28,7 +28,7 @@ const disclaimer = nebo.quote[lang];
               <span set:html={inline(disclaimer, lang).replace(/^<strong>(.*)<\/strong>$/, '$1')} />
             </p>
           )}
-          <p>{p.description}</p>
+          <p>{disclaimer && p.summary ? p.summary : p.description}</p>
           <ul>{p.highlights.map((h) => <li>{h}</li>)}</ul>
           <h3>{t.projects.stack}</h3>
           <ul class="tags">{p.keywords.map((k) => <li>{k}</li>)}</ul>

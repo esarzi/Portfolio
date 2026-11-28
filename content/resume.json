@@ -34,6 +34,7 @@
     {
       "name": "NeboPay (personal project, pre-launch)",
       "description": "Independent project built with friends outside working hours; not affiliated with any employer or client. Payments platform; I am a co-founder.",
+      "summary": "Payments platform; I am a co-founder.",
       "highlights": [
         "Involved from day 0: scope definition, meetings with banking and payment providers, research of provider APIs, written analysis documents on providers, infrastructure and product scope, a WooCommerce plugin approach, PSP-licence research, and internal debates to reach decisions.",
         "Stack: Go (Clean Architecture), PostgreSQL, Docker, Next.js 15 / React 19 (checkout, merchant dashboard, back-office), Google OAuth, webhook-based payment reconciliation, GitHub CI.",
