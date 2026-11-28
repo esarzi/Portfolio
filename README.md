@@ -6,7 +6,7 @@ Personal portfolio of Emmanuel Sarzi. Static Astro site, Spanish by default (`/`
 
 ## Stack
 
-Astro 7 (static output), TypeScript strict, Tailwind CSS v4, self-hosted variable fonts (Bricolage Grotesque, Source Serif 4, Latin subset, woff2). The only client JS is one tiny external module on the contact page that decodes the obfuscated e-mail.
+Astro 7 (static output), TypeScript strict, Tailwind CSS v4, self-hosted variable fonts (Source Serif 4, Latin subset, woff2). The only client JS is one tiny external module on the contact page that decodes the obfuscated e-mail.
 
 > Requires **Node >= 22.23.4** (CI and Cloudflare use Node 24) and npm 11 (`packageManager` is pinned to `npm@11.6.2`; the lockfile is generated with it). `.npmrc` sets `ignore-scripts=true` and `engine-strict=true`, so installs never run lifecycle scripts, locally, in CI or on Cloudflare.
 
