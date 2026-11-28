@@ -17,9 +17,9 @@
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8
 
-# Keep *.pages.dev copies (production alias and per-deploy previews) out of search indexes.
-https://:project.pages.dev/*
+# Keep *.workers.dev copies (production alias and version previews) out of search indexes.
+https://:worker.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
 
-https://:version.:project.pages.dev/*
+https://:version.:worker.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
