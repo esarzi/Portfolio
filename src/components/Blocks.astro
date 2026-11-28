@@ -1,0 +1,13 @@
+---
+import { inline, type Block } from '../lib/md';
+import type { Lang } from '../i18n/ui';
+interface Props { blocks: Block[]; lang: Lang }
+const { blocks, lang } = Astro.props;
+---
+
+{blocks.map((b) => {
+  if (b.t === 'p') return <p set:html={inline(b.text, lang)} />;
+  if (b.t === 'ul') return <ul>{b.items.map((i) => <li set:html={inline(i, lang)} />)}</ul>;
+  if (b.t === 'h3') return <h3 set:html={inline(b.text, lang)} />;
+  return null;
+})}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Emmanuel Sarzi",
+    "label": "Software Engineer · Salesforce · AI-augmented development",
+    "email": "emmanuelsarzi@gmail.com",
+    "url": "https://emmanuelsarzi.dev",
+    "summary": "Software engineer with 5+ years building enterprise integrations and applications on Salesforce for ENEL Group (energy), working on Chile and Argentina, plus backend/full-stack work in Go and Next.js on a personal fintech project. I work directly with product owners, managers, tech leads and external vendors, and I use AI agents (mainly Claude Code) in my daily engineering workflow. Community portals I worked on serve 2M+ customers in Chile alone. Strongest in written, asynchronous communication; looking for Spanish-speaking / LatAm teams.",
+    "location": { "countryCode": "AR" },
+    "profiles": [
+      { "network": "Trailblazer", "username": "emmanuelsarzi", "url": "https://www.salesforce.com/trailblazer/emmanuelsarzi" },
+      { "network": "LinkedIn", "username": "emmanuelsarzi", "url": "https://www.linkedin.com/in/emmanuelsarzi" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Capgemini",
+      "position": "Salesforce Developer (client: ENEL Group, energy)",
+      "location": "Argentina",
+      "startDate": "2021-01",
+      "summary": "Salesforce developer on ENEL Group projects across Chile and Argentina.",
+      "highlights": [
+        "Built Apex REST resources for community-user login and access validation across channels; the community portals serve 2M+ customers in Chile alone.",
+        "Delivered the Docuprint to Somial document-provider migration for Argentina, on time against a hard deadline set by the Docuprint contract expiry: replaced a Visualforce page with an LWC embedding Somial in an iframe, plus a new integration authenticated with External Credentials, Named Credentials and a Named Principal (no secrets in code); identified behaviour gaps the vendor had to replicate and coordinated the cutover with them.",
+        "Built a Batch Apex job that reads enhanced-messaging conversation entries (WhatsApp and Facebook bots) through the Connect API and stores one record per message in a custom object, so users see them in custom reports without an additional licence; handles high volume during outages in Chile, with query-based duplicate detection and cleanup and error logging.",
+        "Migrated Visualforce pages to Lightning Web Components with Lightning navigation, keeping functional parity with each country's business rules, and built an LWC CSV upload tool with asynchronous backend processing and a real-time status UI.",
+        "Built mobile and web apps and integrations with multiple backends for the Digital Media area, investigated MuleSoft endpoints and debugged SAP Canvas SDK context conflicts inside the Salesforce console.",
+        "Worked directly with product owners, managers and tech leads to gather requirements, refine change requests and agree delivery dates; coordinated with external vendors on integration cutovers.",
+        "Deploy to UAT and Production with SFDX, Bitbucket, Bamboo and Jira, handle testing and documentation, and use AI agents (Claude Code) to investigate deploy failures and UAT errors."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "NeboPay (personal project, pre-launch)",
+      "description": "Independent project built with friends outside working hours; not affiliated with any employer or client. Payments platform; I am a co-founder.",
+      "highlights": [
+        "Involved from day 0: scope definition, meetings with banking and payment providers, research of provider APIs, written analysis documents on providers, infrastructure and product scope, a WooCommerce plugin approach, PSP-licence research, and internal debates to reach decisions.",
+        "Stack: Go (Clean Architecture), PostgreSQL, Docker, Next.js 15 / React 19 (checkout, merchant dashboard, back-office), Google OAuth, webhook-based payment reconciliation, GitHub CI.",
+        "AI-driven workflow: an agent picks Linear tickets through the Linear MCP, implements with Claude, pushes to GitHub and closes tickets with closing comments.",
+        "Currently building a demo MVP to raise investment."
+      ],
+      "keywords": ["Go", "PostgreSQL", "Docker", "Next.js", "React", "Linear MCP"],
+      "type": "application"
+    }
+  ],
+  "education": [
+    { "institution": "Capgemini", "area": "Salesforce Academy", "studyType": "Training program", "startDate": "2021", "endDate": "2021" },
+    { "institution": "Capgemini", "area": "Java Academy", "studyType": "Training program", "startDate": "2020", "endDate": "2020" }
+  ],
+  "certificates": [
+    { "name": "Salesforce Platform Developer I (expired)", "issuer": "Salesforce" }
+  ],
+  "skills": [
+    { "name": "Salesforce", "keywords": ["Apex (REST, Batch)", "Lightning Web Components", "Visualforce", "Connect API", "External / Named Credentials", "Canvas SDK", "Lightning navigation"] },
+    { "name": "Backend & Web", "keywords": ["Go", "Java", "PostgreSQL", "Docker", "Next.js 15", "React 19", "Google OAuth", "Webhooks"] },
+    { "name": "Integration & Delivery", "keywords": ["MuleSoft (endpoint analysis)", "SFDX", "Bitbucket", "Bamboo", "Jira", "GitHub CI", "Linear"] },
+    { "name": "Collaboration", "keywords": ["Requirements gathering", "Stakeholder communication", "Vendor coordination", "Agile / Jira"] },
+    { "name": "AI-augmented development", "keywords": ["Claude Code (Sonnet, Opus)", "Subagents and multi-session orchestration", "Model choice per task for cost", "MCP (Linear, Jira)", "Spec / steering files (Kiro steering, CLAUDE.md)"] }
+  ],
+  "languages": [
+    { "language": "Spanish", "fluency": "Native" },
+    { "language": "English", "fluency": "Professional working proficiency — strongest in written/async communication" }
+  ],
+  "meta": {
+    "version": "v1.1.0",
+    "lastModified": "2026-11-28"
+  }
+}

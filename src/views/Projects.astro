@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, path, type Lang } from '../i18n/ui';
+import { resumeFor, cases } from '../lib/content';
+import { inline } from '../lib/md';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = resumeFor(lang);
+const nebo = cases.find((c) => c.slug === 'nebopay')!;
+const disclaimer = nebo.quote[lang];
+---
+
+<Base lang={lang} title={`${t.projects.title} | ${t.siteName}`} description={t.projects.description} route="projects">
+  <div class="wrap page-head">
+    <h1>{t.projects.title}</h1>
+    <p>{t.projects.intro}</p>
+  </div>
+
+  {r.projects.map((p) => (
+    <section class="block" aria-labelledby="p-h">
+      <div class="wrap split">
+        <div class="rail"><h2 id="p-h">{p.name}</h2></div>
+        <div class="prose">
+          {disclaimer && (
+            <p class="notice big" role="note">
+              <span class="label">{t.projects.disclaimerLabel}</span>
+              <span set:html={inline(disclaimer, lang).replace(/^<strong>(.*)<\/strong>$/, '$1')} />
+            </p>
+          )}
+          <p>{p.description}</p>
+          <ul>{p.highlights.map((h) => <li>{h}</li>)}</ul>
+          <h3>{t.projects.stack}</h3>
+          <ul class="tags">{p.keywords.map((k) => <li>{k}</li>)}</ul>
+          <p><a href={path(lang, 'cases', 'nebopay')}>{t.projects.caseLink}</a></p>
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>

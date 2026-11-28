@@ -1,0 +1,9 @@
+---
+import V from '../../views/CaseDetail.astro';
+import { caseSlugs } from '../../i18n/ui';
+export function getStaticPaths() {
+  return caseSlugs.map((slug) => ({ params: { slug }, props: { slug } }));
+}
+const { slug } = Astro.props;
+---
+<V lang="es" slug={slug} />

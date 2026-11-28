@@ -1,0 +1,25 @@
+name: security.txt expiry
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Fail if Expires is within 30 days
+        run: |
+          exp=$(sed -n 's/^Expires: *//p' public/.well-known/security.txt)
+          [ -n "$exp" ] || { echo "No Expires field"; exit 1; }
+          exp_s=$(date -u -d "$exp" +%s)
+          limit=$(( $(date -u +%s) + 30*86400 ))
+          if [ "$exp_s" -lt "$limit" ]; then
+            echo "security.txt expires $exp (within 30 days). Renew public/.well-known/security.txt."
+            exit 1
+          fi
+          echo "security.txt valid until $exp"

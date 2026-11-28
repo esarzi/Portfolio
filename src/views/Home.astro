@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Blocks from '../components/Blocks.astro';
+import { ui, path, caseTitlesEs, type Lang } from '../i18n/ui';
+import { resumeFor, cases } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = resumeFor(lang);
+const nameParts = r.basics.name.split(' ');
+const shortName = `${nameParts[0]} ${nameParts[nameParts.length - 1]}`;
+const lead = r.basics.summary.split(/(?<=\.)\s/)[0];
+const pillars = t.home.pillars.map((p) => ({
+  ...p,
+  keywords: (r.skills.find((s) => s.name === p.skills)?.keywords ?? []).slice(0, 5),
+}));
+const featured = cases[0];
+const fSections = featured.sections[lang];
+const problem = fSections.find((s) => /^(Problem|Problema)$/.test(s.title));
+const result = fSections.find((s) => /^(Result|Resultado)$/.test(s.title));
+const featuredTitle = lang === 'es' ? caseTitlesEs[featured.slug] : featured.titleEn;
+---
+
+<Base lang={lang} title={t.home.title} description={t.home.description} route="home">
+  <section class="hero">
+    <div class="wrap">
+      <h1>{shortName}</h1>
+      <p class="role">{r.basics.label}</p>
+      <p class="lead">{lead}</p>
+      <div class="actions">
+        <a class="btn" href={path(lang, 'cases')}>{t.cases.title}</a>
+        <a class="btn ghost" href={path(lang, 'contact')}>{t.home.contactCta}</a>
+      </div>
+      <svg class="signal" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M0 62H300L330 62L350 32L370 62H520L545 62L575 8L610 72L640 62H1000" />
+        <path class="pulse" pathLength="1" d="M545 62L575 8L610 72L640 62" />
+      </svg>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="pillars-h">
+    <div class="wrap">
+      <h2 id="pillars-h" class="sr-only">{t.home.pillarsTitle}</h2>
+      <div class="pillars">
+        {pillars.map((p) => (
+          <article class="pillar">
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+            <ul class="tags">{p.keywords.map((k) => <li>{k}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="featured-h">
+    <div class="wrap split">
+      <div class="rail"><h2 id="featured-h">{t.home.featured}</h2></div>
+      <div class="featured prose">
+        <h3>{featuredTitle}</h3>
+        {problem && <Blocks blocks={problem.blocks} lang={lang} />}
+        {result && <Blocks blocks={result.blocks} lang={lang} />}
+        <p>
+          <a href={path(lang, 'cases', featured.slug)}>{t.home.readCase}</a> ·
+          <a href={path(lang, 'cases')}>{t.home.allCases}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="look-h">
+    <div class="wrap split">
+      <div class="rail"><h2 id="look-h">{t.home.lookingTitle}</h2></div>
+      <div class="prose">
+        <p>{t.home.looking}</p>
+        <p>
+          <strong>{r.languages.map((l) => `${l.language}: ${l.fluency}`).join(' / ')}</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

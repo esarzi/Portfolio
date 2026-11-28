@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { resumeFor, profile } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = resumeFor(lang);
+
+// The address never appears in the HTML. It is stored reversed + base64 and decoded by src/scripts/email.ts (bundled to /_astro/Contact.astro_*.js).
+// Without JavaScript (or for scrapers) only the spelled-out fallback is visible.
+const enc = Buffer.from([...r.basics.email].reverse().join(''), 'utf8').toString('base64');
+const linkedin = profile(lang, 'LinkedIn');
+const trail = profile(lang, 'Trailblazer');
+---
+
+<Base lang={lang} title={`${t.contact.title} | ${t.siteName}`} description={t.contact.description} route="contact">
+  <div class="wrap page-head">
+    <h1>{t.contact.title}</h1>
+    <p>{t.contact.intro}</p>
+  </div>
+
+  <section class="block" aria-labelledby="mail-h">
+    <div class="wrap split">
+      <div class="rail"><h2 id="mail-h">{t.contact.emailLabel}</h2></div>
+      <div>
+        <p class="email-box" data-obf={enc}>
+          <span class="fallback">{t.contact.emailFallback}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {(linkedin || trail) && (
+    <section class="block" aria-labelledby="prof-h">
+      <div class="wrap split">
+        <div class="rail"><h2 id="prof-h">{t.contact.profiles}</h2></div>
+        <ul class="prose">
+          {linkedin && <li><a href={linkedin.url} rel="me noopener noreferrer">{t.contact.linkedin}</a></li>}
+          {trail && <li><a href={trail.url} rel="me noopener noreferrer">{t.contact.trailblazer}</a></li>}
+        </ul>
+      </div>
+    </section>
+  )}
+  <script>import "../scripts/email.ts";</script>
+</Base>

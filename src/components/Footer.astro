@@ -1,0 +1,20 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { resumeFor } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = resumeFor(lang);
+---
+
+<footer class="site-footer">
+  <div class="wrap row">
+    <p>{r.basics.name}. {t.footer.rights}</p>
+    <p>
+      {t.footer.machine}:
+      <a href="/resume.json">resume.json</a>,
+      <a href="/llms.txt">llms.txt</a>,
+      <a href="/sitemap-index.xml">sitemap</a>
+    </p>
+  </div>
+</footer>
