@@ -24,6 +24,15 @@ Spanish is the default language of this site (/). English version under /en/. Th
 - [resume.json](${abs('/resume.json')}): JSON Resume (English), [resume.es.json](${abs('/resume.es.json')}) (Spanish)
 ${links.map((l) => `- [${l!.network}](${l!.url})`).join('\n')}
 
+## Para agentes de IA / For AI agents
+- MCP server (Streamable HTTP, read-only, public profile data only, no AI behind it): https://emmanuelsarzi-mcp.ewsarzi.workers.dev/mcp
+- Tools: get_profile, list_experience, list_projects, get_case_study, search_profile, get_contact_links (optional lang: en | es).
+- Claude config (claude_desktop_config.json):
+\`\`\`json
+{ "mcpServers": { "emmanuelsarzi": { "command": "npx", "args": ["-y", "mcp-remote", "https://emmanuelsarzi-mcp.ewsarzi.workers.dev/mcp"] } } }
+\`\`\`
+- Claude Code: claude mcp add --transport http emmanuelsarzi https://emmanuelsarzi-mcp.ewsarzi.workers.dev/mcp
+
 ## Notes
 - NeboPay is an independent project built outside working hours; it is not affiliated with any employer or client.
 - Languages: ${r.languages.map((l) => `${l.language} (${l.fluency})`).join('; ')}.

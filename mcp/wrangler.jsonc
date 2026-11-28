@@ -1,0 +1,16 @@
+// Separate Worker (not the static site): public, stateless, read-only MCP endpoint at /mcp.
+// No Durable Objects, KV, D1 or R2. Never calls an LLM. Free plan only.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "emmanuelsarzi-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-28",
+  "send_metrics": false,
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  // Workers Rate Limiting binding (available on the free plan): 30 requests / 60 s per client IP.
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }
+  ]
+}
