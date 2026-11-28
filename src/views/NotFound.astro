@@ -8,6 +8,7 @@ const t = ui[lang];
 
 <Base lang={lang} title={`${t.notFound.title} | ${t.siteName}`} description={t.notFound.body} route="home" noindex>
   <div class="wrap page-head">
+    <p class="code-404">404</p>
     <h1>{t.notFound.title}</h1>
     <p>{t.notFound.body}</p>
     <p><a href={path(lang, 'home')}>{t.notFound.home}</a></p>

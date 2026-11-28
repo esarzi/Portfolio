@@ -42,6 +42,8 @@ export const ui = {
     home: {
       title: 'Emmanuel Sarzi: Software Engineer, Salesforce, desarrollo potenciado con IA',
       description: 'Ingeniero de software con 5+ años en Salesforce enterprise para ENEL Group, backend en Go y desarrollo con agentes de IA.',
+      specTitle: 'Ficha',
+      spec: { role: 'Rol', client: 'Cliente', since: 'Desde', stack: 'Stack', languages: 'Idiomas' },
       pillarsTitle: 'Tres líneas de trabajo',
       pillars: [
         { title: 'Salesforce enterprise a escala', body: 'Integraciones y aplicaciones en producción para ENEL Group en Chile y Argentina: Apex REST y Batch, migración de Visualforce a LWC, Connect API y credenciales sin secretos en código.', skills: 'Salesforce' },
@@ -75,6 +77,8 @@ export const ui = {
     home: {
       title: 'Emmanuel Sarzi: Software Engineer, Salesforce, AI-augmented development',
       description: 'Software engineer with 5+ years of enterprise Salesforce for ENEL Group, Go backend work and AI-agent development workflows.',
+      specTitle: 'Spec sheet',
+      spec: { role: 'Role', client: 'Employer', since: 'Since', stack: 'Stack', languages: 'Languages' },
       pillarsTitle: 'Three lines of work',
       pillars: [
         { title: 'Enterprise Salesforce at scale', body: 'Production integrations and applications for ENEL Group in Chile and Argentina: Apex REST and Batch, Visualforce to LWC migration, Connect API and credentials with no secrets in code.', skills: 'Salesforce' },

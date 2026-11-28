@@ -9,7 +9,7 @@ import { inline } from '../lib/md';
 ---
 
 {quote && (
-  <p class="notice big" role="note"><span class="label">{ui[lang].projects.disclaimerLabel}</span><span set:html={inline(quote, lang).replace(/^<strong>(.*)<\/strong>$/, '$1')} /></p>
+  <p class="notice big case-body-notice" role="note"><span class="label">{ui[lang].projects.disclaimerLabel}</span><span set:html={inline(quote, lang).replace(/^<strong>(.*)<\/strong>$/, '$1')} /></p>
 )}
 {study.sections[lang].map((s) => (
   <section class="block">

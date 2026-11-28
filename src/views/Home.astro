@@ -14,6 +14,11 @@ const pillars = t.home.pillars.map((p) => ({
   ...p,
   keywords: (r.skills.find((s) => s.name === p.skills)?.keywords ?? []).slice(0, 5),
 }));
+const headline = r.basics.label.split(/\s+[·•|]\s+/);
+const job = r.work[0];
+const wanted = ['Apex (REST, Batch)', 'Lightning Web Components', 'Go', 'Next.js 15'];
+const stack = r.skills.flatMap((x) => x.keywords).filter((k) => wanted.includes(k));
+const shortFluency = (f: string) => f.split(/\s+[—–-]\s+/)[0];
 const featured = cases[0];
 const fSections = featured.sections[lang];
 const problem = fSections.find((s) => /^(Problem|Problema)$/.test(s.title));
@@ -22,49 +27,62 @@ const featuredTitle = lang === 'es' ? caseTitlesEs[featured.slug] : featured.tit
 ---
 
 <Base lang={lang} title={t.home.title} description={t.home.description} route="home">
-  <section class="hero">
-    <div class="wrap">
-      <h1>{shortName}</h1>
-      <p class="role">{r.basics.label}</p>
-      <p class="lead">{lead}</p>
-      <div class="actions">
-        <a class="btn" href={path(lang, 'cases')}>{t.cases.title}</a>
-        <a class="btn ghost" href={path(lang, 'contact')}>{t.home.contactCta}</a>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="h1">
+      <div>
+        <p class="eyebrow"><span class="pill">{shortName}</span></p>
+        <h1 id="h1">
+          {headline.map((h, i) => <span class={`line${i === headline.length - 1 ? ' hl' : ''}`}>{h}{i < headline.length - 1 ? '.' : ''}</span>)}
+        </h1>
+        <p class="lead">{lead}</p>
+        <div class="actions">
+          <a class="btn" href={path(lang, 'cases')}>{t.cases.title}</a>
+          <a class="btn ghost" href={path(lang, 'contact')}>{t.home.contactCta}</a>
+        </div>
       </div>
-      <svg class="signal" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path pathLength="1" d="M0 62H300L330 62L350 32L370 62H520L545 62L575 8L610 72L640 62H1000" />
-        <path class="pulse" pathLength="1" d="M545 62L575 8L610 72L640 62" />
-      </svg>
-    </div>
-  </section>
+      <aside class="spec" aria-labelledby="spec-h">
+        <h2 id="spec-h">{t.home.specTitle}</h2>
+        <dl>
+          <div><dt>{t.home.spec.role}</dt><dd>{job.position}</dd></div>
+          <div><dt>{t.home.spec.client}</dt><dd>{job.name}</dd></div>
+          <div><dt>{t.home.spec.since}</dt><dd><code>{job.startDate}</code></dd></div>
+          <div><dt>{t.home.spec.stack}</dt><dd>{stack.map((k) => <code>{k}</code>)}</dd></div>
+          <div><dt>{t.home.spec.languages}</dt><dd>{r.languages.map((l) => `${l.language}: ${shortFluency(l.fluency)}`).join(' · ')}</dd></div>
+        </dl>
+      </aside>
+    </section>
+  </div>
 
   <section class="block" aria-labelledby="pillars-h">
     <div class="wrap">
-      <h2 id="pillars-h" class="sr-only">{t.home.pillarsTitle}</h2>
-      <div class="pillars">
-        {pillars.map((p) => (
-          <article class="pillar">
+      <h2 id="pillars-h" class="section-title">{t.home.pillarsTitle}</h2>
+      <ul class="pillars">
+        {pillars.map((p, i) => (
+          <li class="card">
+            <p class="card-idx">{String(i + 1).padStart(2, '0')} /</p>
             <h3>{p.title}</h3>
             <p>{p.body}</p>
             <ul class="tags">{p.keywords.map((k) => <li>{k}</li>)}</ul>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
   <section class="block" aria-labelledby="featured-h">
-    <div class="wrap split">
-      <div class="rail"><h2 id="featured-h">{t.home.featured}</h2></div>
-      <div class="featured prose">
+    <div class="wrap">
+      <h2 id="featured-h" class="section-title">{t.home.featured}</h2>
+      <article class="case-card">
         <h3>{featuredTitle}</h3>
-        {problem && <Blocks blocks={problem.blocks} lang={lang} />}
-        {result && <Blocks blocks={result.blocks} lang={lang} />}
-        <p>
-          <a href={path(lang, 'cases', featured.slug)}>{t.home.readCase}</a> ·
-          <a href={path(lang, 'cases')}>{t.home.allCases}</a>
+        <div class="prose">
+          {problem && <Blocks blocks={problem.blocks} lang={lang} />}
+          {result && <Blocks blocks={result.blocks} lang={lang} />}
+        </div>
+        <p class="links">
+          <a class="btn" href={path(lang, 'cases', featured.slug)}>{t.home.readCase}</a>
+          <a class="btn ghost" href={path(lang, 'cases')}>{t.home.allCases}</a>
         </p>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -73,9 +91,6 @@ const featuredTitle = lang === 'es' ? caseTitlesEs[featured.slug] : featured.tit
       <div class="rail"><h2 id="look-h">{t.home.lookingTitle}</h2></div>
       <div class="prose">
         <p>{t.home.looking}</p>
-        <p>
-          <strong>{r.languages.map((l) => `${l.language}: ${l.fluency}`).join(' / ')}</strong>
-        </p>
       </div>
     </div>
   </section>

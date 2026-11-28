@@ -20,11 +20,13 @@ const items = cases.map((c) => {
   </div>
   <div class="wrap">
     <ul class="case-list">
-      {items.map((i) => (
+      {items.map((i, n) => (
         <li>
           <a href={path(lang, 'cases', i.slug)}>
+            <span class="card-idx">{String(n + 1).padStart(2, '0')} /</span>
             <h2>{i.title}</h2>
             <p>{i.text}</p>
+            <span class="more" aria-hidden="true">{t.cases.open} →</span>
           </a>
         </li>
       ))}
