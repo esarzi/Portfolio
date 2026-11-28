@@ -54,6 +54,30 @@ describe('HTTP surface', () => {
     const r = await call(new Request(`${BASE}/mcp`, { method: 'POST', body: stream, headers: H, duplex: 'half' } as RequestInit));
     expect(r.status).toBe(413);
   });
+  it('rejects JSON-RPC batch arrays', async () => {
+    const batch = JSON.stringify([{ jsonrpc: '2.0', id: 1, method: 'tools/list' }]);
+    const r = await call(post(batch));
+    expect(r.status).toBe(400);
+    expect(((await r.json()) as { error: { code: number } }).error.code).toBe(-32600);
+  });
+  it('Origin: allowlisted and absent pass, others 403', async () => {
+    const withOrigin = (o: string, method = 'POST') =>
+      new Request(`${BASE}/mcp`, { method, headers: { ...H, origin: o }, body: method === 'POST' ? '{}' : undefined });
+    expect((await call(withOrigin('https://claude.ai'))).status).not.toBe(403);
+    expect((await call(withOrigin('https://emmanuelsarzi.dev', 'OPTIONS'))).status).toBe(204);
+    expect((await call(withOrigin('http://evil.example'))).status).toBe(403);
+    expect((await call(withOrigin('http://evil.example', 'OPTIONS'))).status).toBe(403);
+    expect((await call(post('{}'))).status).not.toBe(403);
+  });
+  it('rate limit applies to OPTIONS and GET too, keyed on IPv6 /64', async () => {
+    const keys: string[] = [];
+    const limited: Env = { RATE_LIMITER: { limit: async ({ key }) => (keys.push(key), { success: false }) } };
+    for (const m of ['OPTIONS', 'GET']) {
+      const r = await call(new Request(`${BASE}/mcp`, { method: m, headers: { 'cf-connecting-ip': '2001:db8:1:2:aaaa:bbbb:cccc:dddd' } }), limited);
+      expect(r.status).toBe(429);
+    }
+    expect(keys).toEqual(['2001:db8:1:2::/64', '2001:db8:1:2::/64']);
+  });
   it('rate limiter -> 429', async () => {
     const limited: Env = { RATE_LIMITER: { limit: async () => ({ success: false }) } };
     const r = await call(post('{}'), limited);

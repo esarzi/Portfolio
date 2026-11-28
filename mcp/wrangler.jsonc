@@ -8,7 +8,8 @@
   "send_metrics": false,
   "workers_dev": true,
   "preview_urls": false,
-  "observability": { "enabled": false },
+  // Sampled request logs (1%), no custom logging: no request bodies or queries are ever logged by this code.
+  "observability": { "enabled": true, "head_sampling_rate": 0.01 },
   // Workers Rate Limiting binding (available on the free plan): 30 requests / 60 s per client IP.
   "ratelimits": [
     { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }

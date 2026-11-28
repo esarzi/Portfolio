@@ -21,19 +21,19 @@ Public, **read-only** [MCP](https://modelcontextprotocol.io) server for Emmanuel
 
 ## Connect from Claude
 
+Claude (claude.ai / Claude Desktop), recommended: Settings > Connectors > Add custom connector, URL `https://emmanuelsarzi-mcp.ewsarzi.workers.dev/mcp`. No extra software.
+
 Claude Code:
 
 ```powershell
 claude mcp add --transport http emmanuelsarzi https://emmanuelsarzi-mcp.ewsarzi.workers.dev/mcp
 ```
 
-Claude Desktop (`claude_desktop_config.json`), via the `mcp-remote` bridge:
+Stdio-only clients (bridge, pinned to an exact release and without `-y`, so npx asks before installing):
 
 ```json
-{ "mcpServers": { "emmanuelsarzi": { "command": "npx", "args": ["-y", "mcp-remote", "https://emmanuelsarzi-mcp.ewsarzi.workers.dev/mcp"] } } }
+{ "mcpServers": { "emmanuelsarzi": { "command": "npx", "args": ["mcp-remote@0.17.2", "https://emmanuelsarzi-mcp.ewsarzi.workers.dev/mcp"] } } }
 ```
-
-Or add it as a custom connector (Settings > Connectors) with the URL above.
 
 ## Local development
 
@@ -63,8 +63,10 @@ npm run deploy:dry  # wrangler deploy --dry-run
 - Input: every tool argument is validated with zod (enum for `lang` and slugs, 2-100 chars for `query`); request body capped at 4 KB (declared and streamed); tool output capped at 20 000 characters; at most 10 search hits.
 - Errors are generic JSON-RPC errors; no stack traces or internals.
 - CORS `*` (public data, no credentials, no cookies); `nosniff`, `Cache-Control: no-store`, `X-Robots-Tag: noindex`, restrictive CSP.
-- `preview_urls: false`, `send_metrics: false`, observability off.
-- **Rate limiting:** Workers Rate Limiting binding `RATE_LIMITER`, 30 requests / 60 s per client IP (available on the free plan). Limits are per Cloudflare location and approximate, which is fine here. If the binding were unavailable the code skips limiting; Cloudflare's free-plan request cap (100k/day) is the backstop, and you can add a WAF rate-limiting rule on the zone later.
+- `preview_urls: false`, `send_metrics: false`, observability on at 1% head sampling with no custom logs (abuse stays visible; no bodies or queries are logged by this code).
+- **Origin check:** requests with an `Origin` header outside `ALLOWED_ORIGINS` (`src/config.ts`) get 403; requests without one (non-browser clients) pass. JSON-RPC batch arrays are rejected with `-32600` (batching was removed from MCP).
+- **Known limit:** Workers Free caps the account at 100,000 requests/day; a flood can exhaust it and the MCP goes down until 00:00 UTC (the static site is unaffected). Accepted as the $0 failure mode; never move this account to Paid without a spending limit.
+- **Rate limiting:** Workers Rate Limiting binding `RATE_LIMITER`, 30 requests / 60 s per client key, applied to every method on `/mcp` (POST, GET, OPTIONS); IPv6 clients are keyed on their /64. Available on the free plan. Limits are per Cloudflare location and approximate, which is fine here. If the binding were unavailable the code skips limiting; Cloudflare's free-plan request cap (100k/day) is the backstop, and you can add a WAF rate-limiting rule on the zone later.
 - Dependencies are pinned exactly (`@modelcontextprotocol/sdk`, `zod`); CI runs `npm audit` and `npm audit signatures` as blocking steps.
 
 ## Why the official SDK and not `agents`

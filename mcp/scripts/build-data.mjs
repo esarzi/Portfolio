@@ -70,5 +70,8 @@ if (/@[\w-]+\.\w+/.test(json.replace(/@[a-z]+\//g, ''))) {
   // Defence in depth: no e-mail-looking string may reach the bundle.
   throw new Error('build-data: e-mail-like string found in output; refusing to write');
 }
+if (/\+?\d[\d\s().-]{7,}\d/.test(json)) {
+  throw new Error('build-data: phone-like string found in output; refusing to write');
+}
 writeFileSync(fileURLToPath(new URL('../src/data.generated.json', import.meta.url)), json);
 console.log(`data.generated.json: ${json.length} bytes, ${data.cases.length} cases`);

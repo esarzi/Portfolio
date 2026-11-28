@@ -8,6 +8,14 @@ updates:
       default-days: 7
     groups:
       astro: { patterns: ["astro", "@astrojs/*"] }
+  - package-ecosystem: npm
+    directory: /mcp
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    groups:
+      mcp: { patterns: ["@modelcontextprotocol/*", "zod"] }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }

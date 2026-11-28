@@ -27,11 +27,12 @@ ${links.map((l) => `- [${l!.network}](${l!.url})`).join('\n')}
 ## Para agentes de IA / For AI agents
 - MCP server (Streamable HTTP, read-only, public profile data only, no AI behind it): https://emmanuelsarzi-mcp.ewsarzi.workers.dev/mcp
 - Tools: get_profile, list_experience, list_projects, get_case_study, search_profile, get_contact_links (optional lang: en | es).
-- Claude config (claude_desktop_config.json):
-\`\`\`json
-{ "mcpServers": { "emmanuelsarzi": { "command": "npx", "args": ["-y", "mcp-remote", "https://emmanuelsarzi-mcp.ewsarzi.workers.dev/mcp"] } } }
-\`\`\`
+- Claude (claude.ai / Claude Desktop): add it as a custom connector (Settings > Connectors > Add custom connector) with the URL above. No extra software needed.
 - Claude Code: claude mcp add --transport http emmanuelsarzi https://emmanuelsarzi-mcp.ewsarzi.workers.dev/mcp
+- Clients with stdio only: bridge with the pinned mcp-remote release (claude_desktop_config.json):
+\`\`\`json
+{ "mcpServers": { "emmanuelsarzi": { "command": "npx", "args": ["mcp-remote@0.17.2", "https://emmanuelsarzi-mcp.ewsarzi.workers.dev/mcp"] } } }
+\`\`\`
 
 ## Notes
 - NeboPay is an independent project built outside working hours; it is not affiliated with any employer or client.
