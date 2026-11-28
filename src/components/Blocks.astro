@@ -9,5 +9,6 @@ const { blocks, lang } = Astro.props;
   if (b.t === 'p') return <p set:html={inline(b.text, lang)} />;
   if (b.t === 'ul') return <ul>{b.items.map((i) => <li set:html={inline(i, lang)} />)}</ul>;
   if (b.t === 'h3') return <h3 set:html={inline(b.text, lang)} />;
+  if (b.t === 'code') return <pre class="code" tabindex="0"><code>{b.text}</code></pre>;
   return null;
 })}

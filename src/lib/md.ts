@@ -6,7 +6,8 @@ export type Block =
   | { t: 'p'; text: string }
   | { t: 'ul'; items: string[] }
   | { t: 'quote'; text: string }
-  | { t: 'h3'; text: string };
+  | { t: 'h3'; text: string }
+  | { t: 'code'; text: string };
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -30,8 +31,15 @@ export function parseBlocks(lines: string[]): Block[] {
     if (para.length) out.push({ t: 'p', text: para.join(' ') });
     para = [];
   };
+  let fence: string[] | null = null;
   for (const raw of lines) {
     const line = raw.trimEnd();
+    if (/^```/.test(line.trim())) {
+      if (fence) { out.push({ t: 'code', text: fence.join('\n') }); fence = null; }
+      else { flush(); fence = []; }
+      continue;
+    }
+    if (fence) { fence.push(raw.replace(/\s+$/, '')); continue; }
     if (!line.trim() || /^---+$/.test(line.trim())) { flush(); continue; }
     if (line.startsWith('# ')) { flush(); continue; } // document titles are not rendered
     if (line.startsWith('### ')) { flush(); out.push({ t: 'h3', text: line.slice(4).trim() }); continue; }
